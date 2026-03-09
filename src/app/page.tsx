@@ -2,6 +2,8 @@
 
 import { usePrivy } from "@privy-io/react-auth";
 
+const privyAppId = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? "";
+
 export default function Home() {
   const { login, authenticated, ready } = usePrivy();
 
@@ -15,6 +17,11 @@ export default function Home() {
 
   return (
     <div className="page">
+      {!privyAppId && (
+        <div className="privy-debug" role="alert">
+          Privy App ID missing — set NEXT_PUBLIC_PRIVY_APP_ID in Vercel and redeploy.
+        </div>
+      )}
       <div className="bg" aria-hidden="true" />
       <main className="content">
         {authenticated ? (

@@ -37,6 +37,19 @@ body {
   font-family: "Comic Sans MS", "Comic Sans", cursive;
 }
 
+.privy-debug {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #b91c1c;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 .page {
   position: relative;
   min-height: 100vh;

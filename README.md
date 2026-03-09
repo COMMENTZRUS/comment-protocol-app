@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Comment Protocol – Next.js + Privy + Vercel
 
-## Getting Started
+This app is a Next.js version of the **Comment Protocol** landing page, wired to **Privy** for auth and ready to deploy on **Vercel**.
 
-First, run the development server:
+The green **“Add Me to the Airdrop”** button triggers the Privy login modal.
+
+## 1. Local setup
+
+```bash
+cd comment-protocol-app
+npm install         # if this fails on Windows, install Python 3 and rerun
+cp .env.local.example .env.local
+```
+
+Edit `.env.local` and set:
+
+```bash
+NEXT_PUBLIC_PRIVY_APP_ID=your-privy-app-id
+```
+
+Run the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000` – clicking **Add Me to the Airdrop** will open the Privy login.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 2. Vercel + Privy wiring
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this folder to GitHub (any repo you like).
+2. In the **Privy dashboard** for your app:
+   - Add `http://localhost:3000` and `https://your-vercel-project.vercel.app` to allowed origins/redirects.
+   - Copy the **App ID**.
+3. In **Vercel → Project → Settings → Environment Variables** add:
+   - `NEXT_PUBLIC_PRIVY_APP_ID = your-privy-app-id`
+4. Deploy the project from your GitHub repo (Vercel auto-detects Next.js).
 
-## Learn More
+After deploy, your Vercel URL will show the Comment Protocol landing with Privy auth baked in.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -11,39 +11,50 @@ export default function Home() {
       login();
       return;
     }
-    // After authenticated, you can route to your app or call an API.
   };
 
   return (
     <div className="page">
       <div className="bg" aria-hidden="true" />
       <main className="content">
-        <div className="card card--header">
-          <h1 className="title">
-            Comment Protocol: A Universal Comment Layer for the Universe
-          </h1>
-        </div>
+        {authenticated ? (
+          <div className="card card--success">
+            <p className="success-icon" aria-hidden="true">✨</p>
+            <h2 className="success-title">Congratulations!</h2>
+            <p className="success-message">
+              You&apos;ve been added to the Comment Protocol whitelist.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="card card--header">
+              <h1 className="title">
+                Comment Protocol: A Universal Comment Layer for the Universe
+              </h1>
+            </div>
 
-        <div className="card card--info">
-          <h2 className="info-heading">
-            <span className="info-icon" aria-hidden="true">
-              💡
-            </span>
-            How it Works:
-          </h2>
-          <p className="info-text">
-            Comment protocol is a place where users can make $2 to $200 dollars
-            a day providing commentary to those who seek it.
-          </p>
-          <button
-            type="button"
-            className="cta"
-            onClick={handleClick}
-            aria-label="Add me to the airdrop"
-          >
-            Add Me to the Airdrop
-          </button>
-        </div>
+            <div className="card card--info">
+              <h2 className="info-heading">
+                <span className="info-icon" aria-hidden="true">
+                  💡
+                </span>
+                How it Works:
+              </h2>
+              <p className="info-text">
+                Comment protocol is a place where users can make $2 to $200 dollars
+                a day providing commentary to those who seek it.
+              </p>
+              <button
+                type="button"
+                className="cta"
+                onClick={handleClick}
+                aria-label="Add me to the airdrop"
+              >
+                Add Me to the Airdrop
+              </button>
+            </div>
+          </>
+        )}
       </main>
     </div>
   );

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "crop-logo": "node scripts/crop-privy-logo.mjs"
   },
   "dependencies": {
     "next": "16.1.6",
@@ -15,6 +16,7 @@
     "@privy-io/react-auth": "3.16.0"
   },
   "devDependencies": {
+    "sharp": "^0.33.5",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

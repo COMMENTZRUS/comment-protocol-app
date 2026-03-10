@@ -30,7 +30,6 @@ export function Providers({ children }: ProvidersProps) {
             'detected_ethereum_wallets',
             'detected_solana_wallets',
             'wallet_connect_qr',
-            'wallet_connect_qr_solana',
           ],
         },
         loginMethods: ['wallet', 'email'],

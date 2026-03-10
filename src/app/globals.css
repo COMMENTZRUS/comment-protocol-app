@@ -201,6 +201,11 @@ body {
   outline-offset: 3px;
 }
 
+.cta:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 @media (max-width: 640px) {
   .content {
     margin-top: 0.5rem;

@@ -20,11 +20,12 @@ export function Providers({ children }: ProvidersProps) {
         appearance: {
           theme: 'dark',
           walletChainType: 'ethereum-and-solana',
+          // Mobile-friendly options first (deep links / in-app browser); desktop options after
           walletList: [
             'metamask',
+            'phantom',
             'rainbow',
             'coinbase_wallet',
-            'phantom',
             'solflare',
             'backpack',
             'detected_ethereum_wallets',

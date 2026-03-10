@@ -30,7 +30,11 @@ Visit `http://localhost:3000` – clicking **Add Me to the Airdrop** will open t
 
 1. Push this folder to GitHub (any repo you like).
 2. In the **Privy dashboard** for your app:
-   - Add `http://localhost:3000` and `https://your-vercel-project.vercel.app` to allowed origins/redirects.
+   - Add these to **Allowed origins** (required for sign up, especially on mobile):
+     - `https://commentprotocol.org`
+     - `https://www.commentprotocol.org`
+     - `http://localhost:3000`
+     - Your Vercel URL if different (e.g. `https://comment-protocol-app-xxx.vercel.app`)
    - Copy the **App ID**.
 3. In **Vercel → Project → Settings → Environment Variables** add:
    - `NEXT_PUBLIC_PRIVY_APP_ID = your-privy-app-id`

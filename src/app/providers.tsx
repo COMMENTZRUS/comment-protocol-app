@@ -12,35 +12,38 @@ const privyAppId = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? '';
 
 const solanaConnectors = toSolanaWalletConnectors();
 
-const privyConfig = {
-  appearance: {
-    theme: 'dark' as const,
-    walletChainType: 'ethereum-and-solana' as const,
-    walletList: [
-      'metamask',
-      'phantom',
-      'rainbow',
-      'coinbase_wallet',
-      'solflare',
-      'backpack',
-      'detected_ethereum_wallets',
-      'detected_solana_wallets',
-      'wallet_connect_qr',
-    ] as const,
-  },
-  loginMethods: ['wallet', 'email'] as const,
-  embeddedWallets: {
-    ethereum: { createOnLogin: 'users-without-wallets' as const },
-    solana: { createOnLogin: 'users-without-wallets' as const },
-  },
-  externalWallets: {
-    solana: { connectors: solanaConnectors },
-  },
-};
-
 export function Providers({ children }: ProvidersProps) {
   return (
-    <PrivyProvider appId={privyAppId} config={privyConfig}>
+    <PrivyProvider
+      appId={privyAppId}
+      config={{
+        appearance: {
+          theme: 'dark',
+          walletChainType: 'ethereum-and-solana',
+          walletList: [
+            'metamask',
+            'phantom',
+            'rainbow',
+            'coinbase_wallet',
+            'solflare',
+            'backpack',
+            'detected_ethereum_wallets',
+            'detected_solana_wallets',
+            'wallet_connect_qr',
+          ],
+        },
+        loginMethods: ['wallet', 'email'],
+        embeddedWallets: {
+          ethereum: { createOnLogin: 'users-without-wallets' },
+          solana: { createOnLogin: 'users-without-wallets' },
+        },
+        externalWallets: {
+          solana: {
+            connectors: solanaConnectors,
+          },
+        },
+      }}
+    >
       {children}
     </PrivyProvider>
   );

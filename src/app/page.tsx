@@ -8,14 +8,11 @@ export default function Home() {
   const { login, authenticated, ready } = usePrivy();
 
   const handleClick = () => {
-    if (!ready) return;
-    if (!authenticated) {
-      try {
-        login();
-      } catch (e) {
-        console.error("[Privy] login() failed:", e);
-      }
-      return;
+    if (authenticated) return;
+    try {
+      login();
+    } catch (e) {
+      console.error("[Privy] login() failed:", e);
     }
   };
 
@@ -59,12 +56,11 @@ export default function Home() {
                 type="button"
                 className="cta"
                 onClick={handleClick}
-                disabled={!ready}
                 aria-label="Add me to the airdrop"
               >
-                {ready ? "Add Me to the Airdrop" : "Loading…"}
+                Add Me to the Airdrop
               </button>
-              {ready && !privyAppId && (
+              {!privyAppId && (
                 <p className="info-text" style={{ marginTop: "0.5rem", color: "#b91c1c" }}>
                   Sign up won&apos;t work until NEXT_PUBLIC_PRIVY_APP_ID is set and the site is in Privy&apos;s allowed origins.
                 </p>

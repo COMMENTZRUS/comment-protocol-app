@@ -197,31 +197,39 @@ The research points to two viable products, not one:
 
 ---
 
-## Recommendation
+## Recommendation (Updated 2026-03-11)
 
-**Option A (Annotation Marketplace) is the highest-conviction bet.** It has:
-- A clear buyer (projects paying for trust signals)
-- A proven model (Code4rena/Immunefi)
-- Quality control built into the structure (curated experts, not open comments)
-- A path to tokenization that passes legal scrutiny (work token)
-- Differentiation from existing players (public-facing explanations, not private audit reports)
+**The bounty marketplace model is the highest-conviction bet.** It refines Option A into a concrete two-sided marketplace:
 
-The landing page should position as **"the public audit layer for crypto"** — not "comment on any URL."
+**Companies post bounties on specific URLs → commenters earn by writing quality comments → company approves → payout releases from escrow.** Think Layer3 quests, but the task is "write a useful comment" instead of "bridge to L2."
 
-**The browser extension becomes a distribution channel, not the product.** Users install it to see expert annotations when browsing Etherscan, not to post their own comments.
+This has:
+- A clear buyer (projects paying for trust signals — same companies spending $50K-$250K on audits)
+- A proven model (Code4rena/Immunefi for security, Layer3/Galxe for quests — we're the intersection)
+- Quality control built in (company approval is the gate, not algorithmic scoring)
+- A path to tokenization that passes legal scrutiny (earnings proportional to work, not capital)
+- Differentiation from every competitor (nobody runs a bounty marketplace for quality commentary on crypto pages)
+- Solves the cold start (companies select which URLs get comments — no empty rooms)
+
+See `BOUNTY_MECHANICS.md` for the full model: bounty structures (fixed per-comment, prize pool, standing), quality gates (company approval → reputation → community curation), revenue model (10-15% take rate), and MVP scope.
+
+**The browser extension is distribution + submission tool.** Users install it to see bounty-funded expert comments when browsing Etherscan, and commenters use it to discover and submit to bounties in-context.
+
+**Option B (AI Intelligence Layer) remains a compelling Phase 2/3.** The underlying data layer is the same — human-produced intelligence about URLs/contracts. And with ERC-8183 as the escrow primitive, the bridge to agent commerce is built into the infrastructure from day 1. The same escrow that powers human bounties works for AI agents posting bounties — no code changes. See `ERC8183_ESCROW.md` for the technical mapping and `AGENTIC_ANGLE.md` for the strategic analysis.
 
 ---
 
 ## What This Means for the Landing Page
 
-The current landing page copy ("Comment on any page on the internet") should change. Based on this research, the page should communicate:
+The current landing page copy ("Comment on any page on the internet") should change. Based on this research + the bounty mechanics model, the page should communicate:
 
-1. **Who it's for:** Projects that want public, expert-verified annotations on their contracts. Security researchers and analysts who want to build reputation.
-2. **What the product is:** A marketplace connecting projects with qualified annotators. Annotations surface via browser extension.
-3. **Social proof needed:** Number of annotations, annotator credentials, protocol clients.
-4. **Two-sided approach:** "For Projects" and "For Annotators" — following Code4rena/Immunefi pattern.
+1. **Two audiences, dual CTA:** "Post a Bounty" (companies) / "Start Earning" (commenters)
+2. **For companies:** Post bounties for quality commentary on your contracts, governance proposals, docs pages. Trust signaling + user education for less than a day of a community manager's salary.
+3. **For commenters:** Browse bounties, write quality comments, get paid on approval. Build a portable reputation that compounds into access to bigger bounties.
+4. **Social proof:** Live bounty count, total paid out, active commenters, protocol logos.
+5. **The browser extension:** "See active bounties on any page you visit" — the extension is the discovery mechanism for commenters and the distribution channel for companies.
 
-This is a strategic decision that affects everything downstream — product, tokenomics, go-to-market, team composition. It needs your boss's buy-in before we rebuild the landing page again.
+See `BOUNTY_MECHANICS.md` for the underlying model that drives all of this.
 
 ---
 

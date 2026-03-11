@@ -1,6 +1,6 @@
 # Architecture Notes (From Audit)
 
-Key technical decisions validated across expert audits.
+Key technical decisions validated across expert audits. Updated 2026-03-11 for bounty marketplace model.
 
 ---
 
@@ -30,6 +30,37 @@ Staking tiers and sequencing stay off-chain initially.
 - Comment rendering rules, sorting logic, scoring — all server-driven
 - Minimizes Chrome Web Store update dependency
 - Use floating icon (like Intercom), not persistent sidebar
+- Extension shows active bounties on current URL ("$50/comment, 7 spots left")
+- Commenters can submit directly from extension sidebar
+
+## Bounty Marketplace: Key Architecture Decisions
+
+- **Escrow: ERC-8183 on Base from day 1.** Every bounty is an ERC-8183 job. USDC escrow, trustless, auditable. No platform-held funds. See `ERC8183_ESCROW.md` for the full mapping.
+- **Wallet: Privy embedded wallets.** Both projects and creators get wallets via social login. No MetaMask, no seed phrases, no gas fees visible to users. Privy handles gas sponsorship on Base.
+- **Approval flow:** Company reviews submissions in web dashboard. Calls `complete()` (approve → funds release) or `reject()` (refund). `evaluator = client` for MVP — the project is both the buyer and the evaluator.
+- **Bounty states map to ERC-8183 states:** Open → Funded → Submitted → Completed/Rejected/Expired. State transitions are on-chain, not server-computed.
+- **Off-chain matching, on-chain settlement.** Bounties are listed and browsed on the web dashboard (off-chain). ERC-8183 job is created on-chain only when a creator claims a spot and the project funds. This minimizes gas costs.
+- **One submission per creator per bounty.** Enforced by `UNIQUE(bounty_id, author_id)` in the off-chain DB and by the ERC-8183 provider assignment (one provider per job).
+- **Organic comments** (no bounty) are off-chain only. They share URL normalization and extension UI but have no escrow/payment flow.
+- **Reputation** is computed server-side for MVP (approval rate + total earnings + domain tags). Phase 2: ERC-8004 on-chain attestations for portable, verifiable reputation. ERC-8183 hooks can update ERC-8004 scores automatically on `complete()` and `reject()`.
+
+## Composability Stack
+
+| Standard | Function | Comment Protocol Use |
+|----------|----------|---------------------|
+| **ERC-8183** | Job escrow (fund → submit → evaluate → pay) | Every bounty is an ERC-8183 job |
+| **ERC-8004** | Trust and discovery (on-chain reputation) | Creator reputation, project trust signals (Phase 2) |
+| **x402** | HTTP micropayments | AI agents paying for annotation data via API (Phase 3) |
+
+These three standards together create a full loop: discover qualified creators (8004) → escrow a job (8183) → creator delivers → approval updates reputation (8004) → AI agents query the data (x402).
+
+## Chain Choice: Base
+
+- Low gas (~$0.04 per full bounty lifecycle)
+- Native USDC support (Coinbase backing)
+- EVM-compatible (ERC-8183 deploys as-is)
+- Privy has first-class Base support
+- Coinbase Smart Wallet for gas sponsorship
 
 ## URL Normalization: Three-Tier Pipeline
 

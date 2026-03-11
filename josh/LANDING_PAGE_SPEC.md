@@ -1,8 +1,8 @@
 # Landing Page Redesign Spec
 
-**Date:** 2026-03-10
-**Status:** Ready to build
-**Estimate:** ~7-8 hours
+**Date:** 2026-03-11 (Updated for bounty marketplace model)
+**Status:** Pending — rebuild after boss confirms direction
+**Estimate:** ~6-8 hours
 
 ---
 
@@ -13,77 +13,71 @@
 | Background | Dark mode only, `#0A0A0A` (near-black) |
 | Accent | Indigo `#6366F1` (hover: `#818CF8`) |
 | Fonts | Inter (sans) + JetBrains Mono (mono) via `next/font` |
-| Hero | Centered headline + browser mock demo |
-| CTA | "Get Early Access" → email capture scroll |
-| Page length | ~4 screens (Hero → How It Works → Demo → Early Access → Footer) |
+| Hero | Thesis-driven headline, dual CTA |
+| Page length | ~5 screens (Hero → How It Works → For Companies → For Commenters → Early Access → Footer) |
 | Motion | Framer Motion, <15KB budget. Staggered fade-ups, no bounce. |
 
 ## Color Tokens
 
 ```css
 --bg:             #0A0A0A    /* page background */
---bg-elevated:    #141414    /* cards, browser chrome */
+--bg-elevated:    #111111    /* cards, sections */
 --bg-subtle:      #1A1A1A    /* hover states */
---border:         #262626    /* dividers, card borders */
---text-primary:   #FAFAFA    /* headlines */
---text-secondary: #A1A1A1    /* body text */
---text-tertiary:  #6B6B6B    /* captions, labels */
+--border:         #1E1E1E    /* dividers */
+--border-bright:  #2A2A2A    /* active borders */
+--text-primary:   #F0F0F0    /* headlines */
+--text-secondary: #8A8A8A    /* body text */
+--text-tertiary:  #555555    /* captions, labels */
 --accent:         #6366F1    /* CTAs, links */
 --accent-hover:   #818CF8    /* hover state */
---accent-glow:    rgba(99, 102, 241, 0.15)
+--accent-glow:    rgba(99, 102, 241, 0.12)
 ```
 
 ## Page Sections
 
 ### 1. Hero
-- Badge: "Now in Early Access" pill
-- Headline: "Comment on any page on the internet."
-- Subline: "A browser extension that adds a comment layer to every URL. Your reputation travels with you."
-- CTA: "Get Early Access" (primary, scrolls to email capture) + "View on GitHub" (secondary)
-- Visual: BrowserMock component showing Etherscan + comment sidebar
+- Headline: "Fund the comments your users need." (or similar — focus on the company buyer)
+- Subline: "Post bounties for quality commentary on your contracts, governance proposals, and docs. Expert commenters earn for delivering."
+- Dual CTA: "Post a Bounty" (primary) + "Start Earning" (secondary)
+- No product screenshots yet — use the abstract thread visual until real product exists
+- Stats bar (when available): "X bounties posted · $Y paid out · Z active commenters"
 
 ### 2. How It Works
-- Eyebrow: "How it works"
-- 3 cards in a row:
-  1. Install the extension — Add to Chrome. One click, no wallet required.
-  2. Visit any URL — The sidebar shows existing comments in real time.
-  3. Join the conversation — Sign in to comment. Your identity works across every site.
+- Two-track layout: Companies side and Commenters side
+- **Companies:** Post a bounty → Set quality criteria → Review submissions → Approve & pay
+- **Commenters:** Browse bounties → Write quality comments → Get approved → Get paid
+- Compact, left-aligned, monospace step numbers
 
-### 3. Demo Section
-- Larger BrowserMock, animated comments appearing on scroll
-- Section header: "Context where you need it"
-- Subline: "See what auditors, developers, and traders have flagged — right in your browser."
+### 3. Why Companies Pay
+- Trust signaling (like paying for audits, but public-facing)
+- User education (reduce Discord/Telegram support volume)
+- Community engagement (real discussion on your pages)
+- Governance participation (informed voters who read the proposal)
+- Comparable spend: audits ($50K-$250K), community managers ($5K-$15K/mo), quest campaigns ($10K-$50K)
 
-### 4. Early Access
+### 4. For Commenters
+- Direct payment ($5-$500 per approved comment)
+- Portable reputation (approval rate, earnings, domain expertise)
+- Compounding returns (higher rep → priority access to bigger bounties)
+- Frame as reputation + earning, not just "make money commenting"
+
+### 5. Early Access
 - Full-bleed bg-elevated background
-- Headline: "Get early access"
 - Email capture: single input + button
-- Trust: "No spam. Unsubscribe anytime."
+- "No spam. Unsubscribe anytime."
 - Success: "You're on the list."
 
-### 5. Footer
-- Wordmark left, links right (GitHub, Twitter, Docs)
-- No mega-footer
-
-## Browser Mock Content
-
-Show Etherscan contract page (UNI token: 0x1f9840...004ba) with comment sidebar.
-
-Demo comments:
-1. vitalik.eth · 2h · +14 — "This contract has a known reentrancy vector in the swap function."
-2. ↳ samczsun.eth · 1h · +6 — "Confirmed. The fix is in the pending governance proposal."
-3. chainsleuth · 45m · +3 — "Wallet is linked to the same cluster flagged in the Euler exploit."
-
-Sidebar header: "12 comments" + "Add a comment..." input with blinking cursor.
+### 6. Footer
+- Wordmark left, @commentprotocol right
+- No mega-footer, no GitHub link (not open source)
 
 ## Animation
 
 - Hero: headline clips in from below, staggered 80ms per word, 600ms total
-- Comments: staggered fade-up, 150ms delay between each, 300ms duration
-- Feature cards: fade-up on scroll, 120ms stagger
+- Step items: staggered fade-up, 150ms delay between each, 300ms duration
 - CTA button: subtle glow on hover
 - Easing: cubic-bezier(0.16, 1, 0.3, 1) globally
-- NO: particles, parallax, scroll-jacking, bounce, loop
+- NO: particles, parallax, scroll-jacking, bounce, loop, fake product screenshots
 
 ## Component Structure
 
@@ -91,28 +85,23 @@ Sidebar header: "12 comments" + "Add a comment..." input with blinking cursor.
 components/
   hero.tsx
   how-it-works.tsx
-  feature-card.tsx
-  demo-section.tsx
-  browser-mock.tsx
-  etherscan-mock.tsx
-  comment-sidebar.tsx
-  comment.tsx
+  why-companies-pay.tsx
+  for-commenters.tsx
   early-access.tsx
   email-capture.tsx
+  thread-visual.tsx
   footer.tsx
-  section-header.tsx
-  badge.tsx
 ```
 
 ## Kill List (Remove from current page)
 
-- [ ] Comic Sans font
-- [ ] Starfield PNG background
-- [ ] Lime green CTA (#84cc16)
-- [ ] "A Universal Comment Layer for the Universe"
-- [ ] "make $2 to $200 dollars a day"
-- [ ] "Add Me to the Airdrop"
-- [ ] "You've been added to the whitelist"
-- [ ] White cards with 2px black borders
-- [ ] Confetti emoji
-- [ ] All Privy auth on landing page (move to app)
+- [x] Comic Sans font
+- [x] Starfield PNG background
+- [x] Lime green CTA
+- [x] "Add Me to the Airdrop"
+- [x] "make $2 to $200 dollars a day"
+- [x] All Privy auth on landing page
+- [x] Fake Etherscan browser mock with fabricated quotes
+- [ ] "Comment on any page on the internet" framing (update to bounty model)
+- [ ] "Why every comment layer failed" consumer-facing graveyard (move to research docs only)
+- [ ] Generic three-card "How it works" (replace with two-track company/commenter flow)

@@ -1,5 +1,7 @@
 # Comment Protocol: The AI Agent Intelligence Layer
 
+> **Note (2026-03-11):** This is a Phase 2/3 expansion angle, not the MVP. The MVP is a UGC marketplace where projects fund quality content on specific URLs, using ERC-8183 escrow on Base. The agent angle becomes natural because **the same ERC-8183 escrow primitive that powers human bounties also powers agent-to-human commerce** — no code changes needed. Humans today, agents tomorrow, same infrastructure. See `BOUNTY_MECHANICS.md` for the Phase 1 model and `ERC8183_ESCROW.md` for how the escrow bridges both worlds.
+
 ## The Insight
 
 Two emerging products validate that AI agents are becoming consumers of real-world services and data:
@@ -95,10 +97,20 @@ The one-liner: **"Human intelligence for the agentic web."**
 
 The elevator pitch: AI agents are starting to make autonomous financial decisions on-chain. Before an agent approves a token, interacts with a contract, or enters a position, it needs context that doesn't exist in training data — exploit history, safety ratings, community flags. Comment Protocol is the structured intelligence layer that agents query via MCP, paid per request via micropayments. Humans produce the intelligence. Agents consume it. The token aligns incentives between both sides.
 
+## How This Fits the Bounty Marketplace
+
+The bounty marketplace (Phase 1) generates the data that makes the AI intelligence layer (Phase 2/3) possible. And **ERC-8183 is the bridge between both phases:**
+
+1. **Phase 1:** Projects post ERC-8183 bounties → human creators produce quality content → content accumulates across hundreds/thousands of URLs
+2. **Phase 2:** Expose annotation corpus via MCP server + REST API → AI agents and institutions pay for structured contract intelligence via x402
+3. **Phase 3:** AI agents post ERC-8183 bounties directly → "I need a human to verify this contract's exploit history" → human delivers → agent evaluates → funds release
+
+The critical insight: **the escrow primitive is the same in all three phases.** ERC-8183 doesn't care whether the client is a human project manager or an AI agent. It doesn't care whether the evaluator is a person clicking "approve" or a smart contract checking a reputation threshold. The bounty marketplace solves the supply problem (Phase 1), the API opens a second revenue stream (Phase 2), and agent-as-client opens a third (Phase 3).
+
 ## Open Question
 
 > Do AI agents make autonomous financial decisions at scale within 12-18 months?
 
-- **If yes:** The AI Intelligence Layer positioning is the strongest of the three. It has a clear buyer (agents), a clear revenue model (micropayments), and a natural quality enforcement mechanism (agents stop paying for bad data). Build the MCP server first.
-- **If no:** The Annotation Marketplace positioning is safer. It serves human traders and institutions today, and the MCP server becomes a feature rather than the core product. Build the browser extension first.
-- **Hedge:** Build the browser extension (captures supply + serves human demand now) and the MCP server (captures agent demand when it arrives) in parallel. The underlying data layer is the same. The question is marketing positioning and GTM sequencing, not architecture.
+- **If yes:** The MCP server becomes a major revenue driver on top of the bounty marketplace. Worth investing in early.
+- **If no:** The bounty marketplace stands on its own — companies paying for commentary is already a proven model (Code4rena, Immunefi). The MCP server becomes a nice-to-have feature.
+- **Either way:** Build the bounty marketplace first. It validates demand, generates data, and creates revenue. The AI layer is additive, not foundational.

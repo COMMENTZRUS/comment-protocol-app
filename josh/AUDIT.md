@@ -10,7 +10,9 @@
 
 The current Comment Protocol whitepaper describes a 12-feature system that would require 6-8 engineers, 12-18 months, and $2-3M to build. The landing page at commentprotocol.org is a Comic Sans airdrop farming page. The whitepaper was brainstormed with Gemini AI and reads like feature soup — no product discipline, no validation, no user research.
 
-**Recommendation:** Do NOT build the whitepaper. Build a 2-week v0.1 to validate whether anyone wants a universal comment layer at all. If they don't use it for free, no amount of tokenomics will save it.
+**Updated Recommendation (2026-03-11):** The original "universal comment layer" thesis is weak — every attempt has failed (see Graveyard Problem below). But the bounty marketplace model changes the equation. Companies post bounties on specific URLs, commenters earn by providing quality engagement, and the company approves submissions before payout. This is **targeted, funded engagement** — not "comment on any URL for free." Think Layer3 quests where the task is "write a useful comment" instead of "bridge to L2."
+
+Build a focused v0.1 bounty marketplace to validate: do companies post bounties? Do commenters claim them? Does quality emerge? See `BOUNTY_MECHANICS.md` for the full model and `V0_SPEC.md` for the build plan.
 
 ---
 
@@ -45,8 +47,8 @@ Universal comment layers have been tried 5+ times:
 
 **Root cause is structural:** site owners resist, cold-start kills engagement, extensions have brutal install/retention funnels. Adding crypto does not solve any of these.
 
-### 2. Five-Sided Cold Start
-Need simultaneously: commenters, readers, stakers, upvoters, AND URL coverage. Users install → see empty rooms on every page → uninstall within 3-5 pageloads.
+### 2. Five-Sided Cold Start (Mitigated by Bounty Model)
+The original "universal comment layer" needs commenters, readers, stakers, upvoters, AND URL coverage simultaneously. The bounty model reduces this to a two-sided marketplace: companies (demand) and commenters (supply). Companies select which URLs get comments, so there are no empty rooms — every page with a bounty has funded engagement waiting. Cold start is still hard (need both sides), but it's the same cold start as Code4rena, Immunefi, and Layer3 — all of which solved it.
 
 ### 3. Sybil Farming is Day-1 Rational
 - 1,000 Privy email accounts (free) × $2 stake = $2,000 total
@@ -60,8 +62,8 @@ Need simultaneously: commenters, readers, stakers, upvoters, AND URL coverage. U
 - **Money transmission:** Relayer processing $0.02 upvotes = unlicensed transmitter
 - One SEC Wells notice is existential
 
-### 5. Motivation Crowding-Out
-Paying people to comment destroys intrinsic motivation (established research). The $2 stake shifts the frame from "sharing thoughts" to "placing a bet." Attracts mercenaries, repels thoughtful contributors.
+### 5. Motivation Crowding-Out (Reframed by Bounty Model)
+The original concern: paying people to comment destroys intrinsic motivation. The bounty model addresses this differently — it's not "pay everyone to comment everywhere" (Steemit spam collapse). It's **companies funding engagement on specific pages with specific quality criteria.** The company is the quality gate — they wrote the brief, they approve the work. This maps directly to how Code4rena, Immunefi, and freelance marketplaces work. Organic (unpaid) comments still exist for reputation-building, preserving intrinsic motivation alongside the paid marketplace.
 
 ---
 
@@ -106,4 +108,9 @@ Vaults lose 97.4% in a year without new inflows. Creates gold-rush → ghost-tow
 
 ## Recommended Path Forward
 
-See `V0_SPEC.md` for the 2-week validation plan.
+The bounty marketplace model addresses the three biggest concerns from this audit:
+1. **Graveyard Problem** → We're not building "comment on any URL." We're building a bounty board for targeted engagement on specific pages.
+2. **Cold Start** → Reduced to a two-sided marketplace (companies + commenters), not a five-sided problem.
+3. **Quality** → Company approval is the quality gate, not algorithmic scoring or token staking.
+
+See `BOUNTY_MECHANICS.md` for the full bounty model and `V0_SPEC.md` for the build plan.

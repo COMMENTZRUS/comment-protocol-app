@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Providers } from "./providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Comment Protocol – A Universal Comment Layer for the Universe",
+  title: "Comment Protocol – Comment on any page on the internet",
   description:
-    "Comment Protocol landing with Privy authentication, deployable on Vercel.",
+    "A browser extension that adds a comment layer to every URL. Your reputation travels with you.",
 };
 
 export default function RootLayout({
@@ -26,10 +25,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Providers>{children}</Providers>
+      <body className={`${inter.variable} ${jetbrains.variable} antialiased`}>
+        {children}
       </body>
     </html>
   );

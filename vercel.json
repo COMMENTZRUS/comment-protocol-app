@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://www.commentprotocol.com/:path*",
+      "statusCode": 301
+    }
+  ]
+}
